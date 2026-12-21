@@ -1,0 +1,26 @@
+name: Export libomp.so from NDK r27c
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27c
+
+      - name: Copy aarch64 libomp.so
+        run: |
+          mkdir -p out
+          find ${{ steps.setup-ndk.outputs.ndk-path }} -name "libomp.so" -path "*aarch64*" -exec cp {} out/ \;
+          ls -lh out/
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ndk-libomp-arm64
+          path: out/libomp.so
