@@ -26,7 +26,11 @@ jobs:
             -DANDROID_PLATFORM=android-24 \
             -DANDROID_STL=c++_static \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_CXX_FLAGS="-O3 -march=armv8.2-a+dotprod"
+            -DGGML_NATIVE=OFF \
+            -DGGML_OPENMP=OFF \
+            -DGGML_MACHINE_SUPPORTS_dotprod_EXITCODE=0 \
+            -DCMAKE_CXX_FLAGS="-O3 -march=armv8.2-a+lse+fp16+dotprod+rcpc+crc" \
+            -DCMAKE_C_FLAGS="-O3 -march=armv8.2-a+lse+fp16+dotprod+rcpc+crc"
           cmake --build build -j$(nproc)
 
       - name: Package binaries
